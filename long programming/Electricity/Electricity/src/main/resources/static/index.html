@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e7ffe7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Electricity Bill</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="number" id="units" placeholder="Enter Units">
+
+    <button onclick="generateBill()">Generate Bill</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    function generateBill() {
+
+        const name = document.getElementById("name").value;
+        const units = document.getElementById("units").value;
+
+        fetch("http://localhost:8081/bill/generate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                customerName: name,
+                units: units
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("result").innerHTML = `
+            <b>Name:</b> ${data.customerName} <br>
+            <b>Units:</b> ${data.units} <br>
+            <b>Amount:</b> ₹${data.amount}
+        `;
+            })
+            .catch(error => {
+                console.error(error);
+            });
+    }
+</script>
+
+</body>
+</html>
