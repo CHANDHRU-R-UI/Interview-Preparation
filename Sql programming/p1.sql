@@ -1,5 +1,5 @@
 SELECT 7 AS MONTH,
-COUNT(DISTINCT a.user_id) AS montly_active_users
+COUNT(DISTINCT a.user_id) AS motly_active_users
 FROM user_actions a
 JOIN user_actions b
 ON a.user_id=b.user_id
